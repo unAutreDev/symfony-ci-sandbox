@@ -15,7 +15,7 @@
     "ci": {
         "provider": "github-actions",
         "workflowFile": ".github/workflows/ci.yaml",
-        "workflowHash": "9c1c5d1fbe8d6e53cf9a8521cafe56b154ea7ab2"
+        "workflowHash": "74bfe321a1f13cf4877d340a08949e7830960464"
     },
     "preset": "essentiels",
     "preCommit": {
@@ -58,12 +58,15 @@
                 "pestphp/pest-plugin-mutate"
             ]
         },
-        "php-cs-fixer": {
+        "phpcs": {
             "enabled": true,
             "source": "plugin",
             "packages": [
-                "friendsofphp/php-cs-fixer"
-            ]
+                "squizlabs/php_codesniffer"
+            ],
+            "files": {
+                "phpcs.xml.dist": "951715bf0f6c889ab78264c63a5cee262af5b9fd"
+            }
         },
         "phpstan": {
             "enabled": true,
