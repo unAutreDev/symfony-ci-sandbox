@@ -47,15 +47,15 @@ jobs:
         run: composer normalize --dry-run
       - name: PHP Parallel Lint
         if: ${{ !cancelled() }}
-        run: vendor/bin/parallel-lint --exclude vendor --exclude var --exclude node_modules .
+        run: vendor/bin/parallel-lint --exclude vendor --exclude vendor-bin --exclude var --exclude node_modules .
+      - name: PHP_CodeSniffer
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpcs
       - name: Linters Symfony (lint:container, lint:yaml, lint:twig)
         if: ${{ !cancelled() }}
         run: |
           php bin/console lint:container
           php bin/console lint:yaml config --parse-tags
-      - name: PHP_CodeSniffer
-        if: ${{ !cancelled() }}
-        run: vendor/bin/phpcs
   analysis:
     name: Analyse statique
     runs-on: ubuntu-latest

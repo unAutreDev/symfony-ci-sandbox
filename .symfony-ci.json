@@ -15,7 +15,7 @@
     "ci": {
         "provider": "github-actions",
         "workflowFile": ".github/workflows/ci.yaml",
-        "workflowHash": "74bfe321a1f13cf4877d340a08949e7830960464"
+        "workflowHash": "09197dc2f939781596b1901f68d086d98abcd701"
     },
     "preset": "essentiels",
     "preCommit": {
