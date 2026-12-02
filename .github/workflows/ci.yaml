@@ -42,6 +42,9 @@ jobs:
       - name: composer audit
         if: ${{ !cancelled() }}
         run: composer audit
+      - name: composer-normalize
+        if: ${{ !cancelled() }}
+        run: composer normalize --dry-run
       - name: PHP Parallel Lint
         if: ${{ !cancelled() }}
         run: vendor/bin/parallel-lint --exclude vendor --exclude var --exclude node_modules .
@@ -53,12 +56,6 @@ jobs:
         run: |
           php bin/console lint:container
           php bin/console lint:yaml config --parse-tags
-      - name: composer-normalize
-        if: ${{ !cancelled() }}
-        run: composer normalize --dry-run
-      - name: composer-unused
-        if: ${{ !cancelled() }}
-        run: vendor/bin/composer-unused --no-progress
   analysis:
     name: Analyse statique
     runs-on: ubuntu-latest
@@ -91,9 +88,6 @@ jobs:
       - name: Rector
         if: ${{ !cancelled() }}
         run: vendor/bin/rector process --dry-run --no-progress-bar
-      - name: Deptrac
-        if: ${{ !cancelled() }}
-        run: vendor/bin/deptrac analyse --no-progress
   tests:
     name: Tests (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
@@ -127,8 +121,8 @@ jobs:
           restore-keys: composer-${{ runner.os }}-php${{ matrix.php }}-
       - name: Installation des dépendances
         run: composer install --no-interaction --no-progress --prefer-dist
-      - name: PHPUnit
-        run: vendor/bin/phpunit
+      - name: Pest
+        run: vendor/bin/pest
   mutation:
     name: Tests de mutation
     needs: tests
@@ -156,5 +150,5 @@ jobs:
           restore-keys: composer-${{ runner.os }}-php8.3-
       - name: Installation des dépendances
         run: composer install --no-interaction --no-progress --prefer-dist
-      - name: Infection (tests de mutation, PHPUnit)
-        run: vendor/bin/infection --threads=max --show-mutations
+      - name: Pest Mutate (tests de mutation, Pest)
+        run: vendor/bin/pest --mutate --everything --covered-only --parallel

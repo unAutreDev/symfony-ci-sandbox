@@ -11,6 +11,8 @@ return RectorConfig::configure()
         __DIR__.'/src',
         __DIR__.'/tests',
     ])
+    // Fichier de la recette Symfony de PHPUnit, recréé par Flex à chaque réinstallation
+    ->withSkip([__DIR__.'/tests/bootstrap.php'])
     ->withPhpSets()
     ->withComposerBased(symfony: true, doctrine: true, phpunit: true, twig: true)
     ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)

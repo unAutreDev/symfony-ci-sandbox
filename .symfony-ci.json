@@ -15,7 +15,7 @@
     "ci": {
         "provider": "github-actions",
         "workflowFile": ".github/workflows/ci.yaml",
-        "workflowHash": "b9a2c02c6184f9644858299300a68ed5507a2471"
+        "workflowHash": "9c1c5d1fbe8d6e53cf9a8521cafe56b154ea7ab2"
     },
     "preset": "essentiels",
     "preCommit": {
@@ -34,41 +34,28 @@
                 "ergebnis/composer-normalize"
             ]
         },
-        "composer-unused": {
-            "enabled": true,
-            "source": "plugin",
-            "packages": [
-                "icanhazstring/composer-unused"
-            ],
-            "files": {
-                "composer-unused.php": "bd8ea1059675b77837f0a04ef0e49659662fd8b2"
-            }
-        },
-        "deptrac": {
-            "enabled": true,
-            "source": "plugin",
-            "packages": [
-                "deptrac/deptrac"
-            ],
-            "files": {
-                "deptrac.yaml": "7510f99be7b289f550dbd79b40a93236938f8367"
-            }
-        },
-        "infection": {
-            "enabled": true,
-            "source": "plugin",
-            "packages": [
-                "infection/infection"
-            ],
-            "files": {
-                "infection.json5": "077a667e5be0e171879e0cd1b3fc1f309e9b0da4"
-            }
-        },
         "parallel-lint": {
             "enabled": true,
             "source": "plugin",
             "packages": [
                 "php-parallel-lint/php-parallel-lint"
+            ]
+        },
+        "pest": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "pestphp/pest"
+            ],
+            "files": {
+                "tests/Pest.php": "1c45d30f64e06acf0a03d112240635e0f2bcb5d0"
+            }
+        },
+        "pest-mutate": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "pestphp/pest-plugin-mutate"
             ]
         },
         "php-cs-fixer": {
@@ -91,15 +78,6 @@
                 "phpstan.dist.neon": "b540da01fa5a2dd35f17c566fef8ba117edbe479"
             }
         },
-        "phpunit": {
-            "enabled": true,
-            "source": "plugin",
-            "packages": [
-                "phpunit/phpunit",
-                "symfony/browser-kit",
-                "symfony/css-selector"
-            ]
-        },
         "rector": {
             "enabled": true,
             "source": "plugin",
@@ -107,7 +85,7 @@
                 "rector/rector"
             ],
             "files": {
-                "rector.php": "36b6d21453bc729bde1603db8c1758666feea561"
+                "rector.php": "2d97347345562ec50c71aa167dfadebf01a47fed"
             }
         },
         "symfony-lint": {

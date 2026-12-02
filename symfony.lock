@@ -1,7 +1,4 @@
 {
-    "deptrac/deptrac": {
-        "version": "4.7.2"
-    },
     "doctrine/deprecations": {
         "version": "1.2",
         "recipe": {
@@ -84,18 +81,6 @@
             "src/Controller/.gitignore",
             "src/Kernel.php",
             ".editorconfig"
-        ]
-    },
-    "symfony/property-info": {
-        "version": "7.4",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "7.3",
-            "ref": "dae70df71978ae9226ae915ffd5fad817f5ca1f7"
-        },
-        "files": [
-            "config/packages/property_info.yaml"
         ]
     },
     "symfony/routing": {
