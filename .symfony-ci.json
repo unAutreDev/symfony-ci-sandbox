@@ -1,0 +1,72 @@
+{
+    "$schema": "symfony-ci/config-v1",
+    "php": {
+        "min": "8.2",
+        "matrix": [
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5"
+        ]
+    },
+    "symfony": {
+        "branch": "7.4"
+    },
+    "ci": {
+        "provider": "github-actions",
+        "workflowFile": ".github/workflows/ci.yaml",
+        "workflowHash": "9564804632fefc4e96e04c6cdfdd25836eb15ba2"
+    },
+    "preset": "essentiels",
+    "preCommit": {
+        "enabled": true,
+        "tools": "fast"
+    },
+    "tools": {
+        "composer-audit": {
+            "enabled": true,
+            "source": "plugin"
+        },
+        "parallel-lint": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "php-parallel-lint/php-parallel-lint"
+            ]
+        },
+        "php-cs-fixer": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "friendsofphp/php-cs-fixer"
+            ]
+        },
+        "phpstan": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "phpstan/phpstan",
+                "phpstan/extension-installer",
+                "phpstan/phpstan-symfony",
+                "phpstan/phpstan-phpunit"
+            ],
+            "files": {
+                "phpstan.dist.neon": "39b5ca82be8744231b83ba31dcdc262a3e46fb5d"
+            }
+        },
+        "phpunit": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "phpunit/phpunit",
+                "symfony/browser-kit",
+                "symfony/css-selector"
+            ]
+        },
+        "symfony-lint": {
+            "enabled": true,
+            "source": "plugin"
+        }
+    },
+    "detectedAt": "2026-12-02T09:25:20+00:00"
+}
