@@ -39,20 +39,26 @@ jobs:
           restore-keys: composer-${{ runner.os }}-php8.3-
       - name: Installation des dépendances
         run: composer install --no-interaction --no-progress --prefer-dist
-      - name: PHP Parallel Lint
-        if: ${{ !cancelled() }}
-        run: vendor/bin/parallel-lint --exclude vendor --exclude var --exclude node_modules .
       - name: composer audit
         if: ${{ !cancelled() }}
         run: composer audit
+      - name: PHP Parallel Lint
+        if: ${{ !cancelled() }}
+        run: vendor/bin/parallel-lint --exclude vendor --exclude var --exclude node_modules .
+      - name: PHP-CS-Fixer
+        if: ${{ !cancelled() }}
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
       - name: Linters Symfony (lint:container, lint:yaml, lint:twig)
         if: ${{ !cancelled() }}
         run: |
           php bin/console lint:container
           php bin/console lint:yaml config --parse-tags
-      - name: PHP-CS-Fixer
+      - name: composer-normalize
         if: ${{ !cancelled() }}
-        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+        run: composer normalize --dry-run
+      - name: composer-unused
+        if: ${{ !cancelled() }}
+        run: vendor/bin/composer-unused --no-progress
   analysis:
     name: Analyse statique
     runs-on: ubuntu-latest
@@ -82,6 +88,12 @@ jobs:
         run: |
           php bin/console cache:warmup --env=dev
           vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+      - name: Rector
+        if: ${{ !cancelled() }}
+        run: vendor/bin/rector process --dry-run --no-progress-bar
+      - name: Deptrac
+        if: ${{ !cancelled() }}
+        run: vendor/bin/deptrac analyse --no-progress
   tests:
     name: Tests (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
@@ -117,3 +129,32 @@ jobs:
         run: composer install --no-interaction --no-progress --prefer-dist
       - name: PHPUnit
         run: vendor/bin/phpunit
+  mutation:
+    name: Tests de mutation
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: test
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v5
+      - name: Installation de PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: pcov
+          extensions: intl, ctype, iconv
+          tools: composer:v2
+      - name: Dossier du cache Composer
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-php8.3-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-php8.3-
+      - name: Installation des dépendances
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Infection (tests de mutation, PHPUnit)
+        run: vendor/bin/infection --threads=max --show-mutations

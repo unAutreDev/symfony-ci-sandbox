@@ -15,7 +15,7 @@
     "ci": {
         "provider": "github-actions",
         "workflowFile": ".github/workflows/ci.yaml",
-        "workflowHash": "9564804632fefc4e96e04c6cdfdd25836eb15ba2"
+        "workflowHash": "b9a2c02c6184f9644858299300a68ed5507a2471"
     },
     "preset": "essentiels",
     "preCommit": {
@@ -26,6 +26,43 @@
         "composer-audit": {
             "enabled": true,
             "source": "plugin"
+        },
+        "composer-normalize": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "ergebnis/composer-normalize"
+            ]
+        },
+        "composer-unused": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "icanhazstring/composer-unused"
+            ],
+            "files": {
+                "composer-unused.php": "bd8ea1059675b77837f0a04ef0e49659662fd8b2"
+            }
+        },
+        "deptrac": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "deptrac/deptrac"
+            ],
+            "files": {
+                "deptrac.yaml": "7510f99be7b289f550dbd79b40a93236938f8367"
+            }
+        },
+        "infection": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "infection/infection"
+            ],
+            "files": {
+                "infection.json5": "077a667e5be0e171879e0cd1b3fc1f309e9b0da4"
+            }
         },
         "parallel-lint": {
             "enabled": true,
@@ -51,7 +88,7 @@
                 "phpstan/phpstan-phpunit"
             ],
             "files": {
-                "phpstan.dist.neon": "39b5ca82be8744231b83ba31dcdc262a3e46fb5d"
+                "phpstan.dist.neon": "b540da01fa5a2dd35f17c566fef8ba117edbe479"
             }
         },
         "phpunit": {
@@ -62,6 +99,16 @@
                 "symfony/browser-kit",
                 "symfony/css-selector"
             ]
+        },
+        "rector": {
+            "enabled": true,
+            "source": "plugin",
+            "packages": [
+                "rector/rector"
+            ],
+            "files": {
+                "rector.php": "36b6d21453bc729bde1603db8c1758666feea561"
+            }
         },
         "symfony-lint": {
             "enabled": true,
